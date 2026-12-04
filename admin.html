@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enna Couch | Admin Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚌</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+    <style>
+        .password-wrapper { position: relative; width: 100%; }
+        .password-wrapper input { padding-right: 40px; }
+        .toggle-password { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #666; z-index: 10; }
+    </style>
+</head>
+<body>
+
+    <div id="gate">
+        <div class="gbox">
+            <form id="gf" style="display:none">
+                <h3 id="gcn">Company Name</h3>
+                <p style="color:#5b6579; margin-bottom: 20px;">Administrator login</p>
+                <label>Email</label>
+                <input type="email" id="lem" required>
+                <br><br>
+                <label>Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="pw" required>
+                    <i class="fa-solid fa-eye toggle-password" onclick="togglePasswordVisibility('pw', this)"></i>
+                </div>
+                <p class="msg ok" id="gok"></p>
+                <p class="msg er" id="ge"></p>
+                <br>
+                <button class="btn" style="width:100%">Log in</button>
+                <p style="text-align:center; margin: 15px 0 8px; color:#5b6579;">New administrator?</p>
+                <a href="#" id="showRegister" class="btn line" style="display:block; width:100%;">Register as an administrator</a>
+                <p style="text-align: center; margin-top: 15px;"><a href="index.html">← Back to Website</a></p>
+            </form>
+
+            <form id="sf" style="display:none">
+                <h3 id="sfTitle">Register your company</h3>
+                <p id="sfDesc" style="color:#5b6579; margin-bottom: 20px;">Fill in your company details to set up and access the admin dashboard.</p>
+                <div class="form2">
+                    <div class="co-only"><label>Company name *</label><input id="sc" placeholder="Enna Couch" required></div>
+                    <div class="co-only"><label>Business registration no.</label><input id="sr" placeholder="Optional"></div>
+                    <div><label>Administrator full name *</label><input id="sn" required></div>
+                    <div><label>Email address *</label><input type="email" id="sem" required></div>
+                    <div><label>Phone number *</label><input id="sph" placeholder="0712345678" required></div>
+                    <div><label>Business location *</label><input id="sa" placeholder="e.g. Nairobi" required></div>
+                    <div class="co-only"><label>Number of buses to register *</label><input type="number" id="sfl" min="1" max="500" required></div>
+                    <div class="co-only"><label>Main routes you operate</label><input id="srt" placeholder="Nairobi–Mombasa"></div>
+                    <div>
+                        <label>Password * (min. 8 characters)</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="sp" minlength="8" required>
+                            <i class="fa-solid fa-eye toggle-password" onclick="togglePasswordVisibility('sp', this)"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <label>Confirm password *</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="sp2" minlength="8" required>
+                            <i class="fa-solid fa-eye toggle-password" onclick="togglePasswordVisibility('sp2', this)"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="msg er" id="serr"></p>
+                <br>
+                <button class="btn" id="sfBtn" style="width:100%">Create account & enter dashboard</button>
+                <p id="loginLinkWrap" style="display:none; text-align:center; margin-top: 15px;">Already registered? <a href="#" id="showLogin">Log in</a></p>
+                <p style="text-align: center; margin-top: 15px;"><a href="index.html">← Back to Website</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboard" style="display:none;">
+        <div class="top">
+            <div class="wrap">
+                <div>
+                    <h1 class="logo" id="cn" style="font-size:1.8rem">Enna Couch</h1>
+                    <p>Company Administration Dashboard</p>
+                </div>
+                <div>
+                    <a class="btn sm alt" href="index.html" target="_blank">View Website</a>
+                    <!-- UPDATED LOGOUT BUTTON -->
+                    <a class="btn sm bad" href="logout.html">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="wrap" style="padding-top: 30px; padding-bottom: 50px;">
+            <h2>Fleet Management</h2>
+            <div class="stats" id="stats"></div>
+
+            <div class="panel">
+                <h2>Register a New Bus</h2>
+                <form id="busF">
+                    <div class="form2">
+                        <div><label>Bus name:</label><input id="bn" placeholder="Enna Express" required></div>
+                        <div><label>Registration number:</label><input id="br" placeholder="KDA 123A" required></div>
+                        <div><label>Bus type:</label><select id="bt"><option>Standard</option><option>Luxury</option><option>Executive</option></select></div>
+                        <div><label>Number of rows:</label><input type="number" id="brw" min="1" max="20" value="13" required></div>
+                        <div><label>Seats per row:</label><select id="bp"><option>4</option><option>5</option><option>3</option></select></div>
+                        <div><label>Status:</label><select id="bs"><option value="available">Available</option><option value="maintenance">Under maintenance</option></select></div>
+                        <div><label>Amenities:</label><input id="ba" placeholder="AC, WiFi"></div>
+                        <div><label>Bus Picture (Upload):</label><input type="file" id="bimg" accept="image/*" required style="padding: 8px;"></div>
+                    </div>
+                    <br><button class="btn">Register Bus</button>
+                    <p class="msg ok" id="bm"></p>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Schedule a Trip</h2>
+                <form id="tripF">
+                    <div class="form2">
+                        <div>
+                            <label>From (County):</label>
+                            <input id="to_" list="countyList" placeholder="Type to search..." required>
+                        </div>
+                        <div>
+                            <label>To (County):</label>
+                            <input id="td" list="countyList" placeholder="Type to search..." required>
+                        </div>
+                        <div><label>Bus:</label><select id="tb" required></select></div>
+                        <div><label>Departure date:</label><input type="date" id="tdt" required></div>
+                        <div><label>Departure time:</label><input type="time" id="ttm" required></div>
+                        <div><label>Fare per seat (KES):</label><input type="number" id="tf" min="1" required></div>
+                    </div>
+                    <datalist id="countyList">
+                        <option>Baringo</option><option>Bomet</option><option>Bungoma</option><option>Busia</option><option>Elgeyo-Marakwet</option>
+                        <option>Embu</option><option>Garissa</option><option>Homa Bay</option><option>Isiolo</option><option>Kajiado</option>
+                        <option>Kakamega</option><option>Kericho</option><option>Kiambu</option><option>Kilifi</option><option>Kirinyaga</option>
+                        <option>Kisii</option><option>Kisumu</option><option>Kitui</option><option>Kwale</option><option>Laikipia</option>
+                        <option>Lamu</option><option>Machakos</option><option>Makueni</option><option>Mandera</option><option>Marsabit</option>
+                        <option>Meru</option><option>Migori</option><option>Mombasa</option><option>Murang'a</option><option>Nairobi</option>
+                        <option>Nakuru</option><option>Nandi</option><option>Narok</option><option>Nyamira</option><option>Nyandarua</option>
+                        <option>Nyeri</option><option>Samburu</option><option>Siaya</option><option>Taita-Taveta</option><option>Tana River</option>
+                        <option>Tharaka-Nithi</option><option>Trans Nzoia</option><option>Turkana</option><option>Uasin Gishu</option><option>Vihiga</option>
+                        <option>Wajir</option><option>West Pokot</option>
+                    </datalist>
+                    <br><button class="btn">Add Trip</button>
+                    <p class="msg ok" id="tm"></p>
+                </form>
+            </div>
+
+            <div class="panel"><h2>Registered Buses</h2><div class="tw"><table id="busT"></table></div></div>
+            <div class="panel"><h2>Scheduled Trips</h2><div class="tw"><table id="tripT"></table></div></div>
+            <div class="panel"><h2>Bookings</h2><div class="tw"><table id="bkT"></table></div></div>
+        </div>
+    </div>
+
+    <script src="js/imageDB.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
+    <script>initAdmin();</script>
+    <script>
+        // Safety check: the Register button needs the updated js/app.js
+        (function () {
+            var gf = document.getElementById('gf'), b = document.getElementById('showRegister');
+            if (gf && gf.style.display === 'block' && b && !b.onclick) {
+                document.getElementById('ge').innerText = 'The Register button needs the updated js/app.js. Replace it, then press Ctrl+F5.';
+            }
+        })();
+    </script>
+</body>
+</html>

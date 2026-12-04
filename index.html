@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enna Couch | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+
+    <header>
+        <div class="wrap">
+            <a class="logo" href="index.html" aria-label="Enna Couch home"><img src="img/logo.png" alt="Enna Couch logo"></a>
+            <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+            <nav id="nav">
+                <a href="index.html" class="on">Home</a>
+                <a href="about.html">About Us</a>
+                <div class="dd">
+                    <a href="services.html">Services</a>
+                    <div class="dd-menu">
+                        <a href="fleet.html">Our Buses</a>
+                        <a href="booking.html">Book a Trip</a>
+                    </div>
+                </div>
+                <div class="dd">
+                    <a href="contact.html">Contact Us</a>
+                    <div class="dd-menu">
+                        <a class="admin-link" href="admin.html"><i class="fa-solid fa-lock"></i> Admin Portal<small>Company administrators only</small></a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero" id="top">
+        <div class="wrap">
+            <h1>Travel Across Kenya in <span>Comfort</span></h1>
+            <p>Search trips, pick your seat and get your ticket in minutes. No queues at the booking office.</p>
+            
+            <div class="search" id="search">
+                <div><label>From</label><select id="from"></select></div>
+                <div><label>To</label><select id="to"></select></div>
+                <div><label>Travel date</label><input type="date" id="date"></div>
+                <div><label>Passengers</label><input type="number" id="pax" min="1" max="10" value="1"></div>
+                <button class="btn" id="go" onclick="searchAndGo()">Search Buses</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="destinations">
+        <div class="wrap">
+            <h2>Popular Destinations</h2>
+            <p>Tap a destination to see upcoming trips.</p>
+            <div class="grid">
+                <div class="dest" onclick="searchFromHome('Mombasa')">
+                    <img src="img/bus 3.jpeg" alt="Mombasa">
+                    <div><b>Nairobi → Mombasa</b><br>Coastal escape</div>
+                </div>
+                <div class="dest" onclick="searchFromHome('Kisumu')">
+                    <img src="img/bus 2.jpeg" alt="Kisumu">
+                    <div><b>Nairobi → Kisumu</b><br>Lakeside city</div>
+                </div>
+                <div class="dest" onclick="searchFromHome('Nakuru')">
+                    <img src="img/bus 1.jpeg" alt="Nakuru">
+                    <div><b>Nairobi → Nakuru</b><br>Rift Valley</div>
+                </div>
+                <div class="dest" onclick="searchFromHome('Eldoret')">
+                    <img src="img/bus.jpeg" alt="Eldoret">
+                    <div><b>Nairobi → Eldoret</b><br>Home of champions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="white" id="why">
+        <div class="wrap">
+            <h2>Why Travel With Enna Couch</h2>
+            <p class="lead">We built Enna Couch so that buying a bus ticket is as easy as sending a message.</p>
+            <div class="grid">
+                <div class="svc"><i class="fa-solid fa-chair" style="font-size:2rem; color:var(--accent); margin-bottom:15px; display:block;"></i><h3>Choose your own seat</h3>See the seat layout of the bus and pick the exact seat you want before you confirm.</div>
+                <div class="svc"><i class="fa-solid fa-circle-check" style="font-size:2rem; color:var(--accent); margin-bottom:15px; display:block;"></i><h3>Instant confirmation</h3>Book from your phone and get your booking reference right away. No waiting at the office.</div>
+                <div class="svc"><i class="fa-solid fa-shield-halved" style="font-size:2rem; color:var(--accent); margin-bottom:15px; display:block;"></i><h3>No double bookings</h3>Once a seat is taken it is closed to everyone else, so your seat is yours.</div>
+                <div class="svc"><i class="fa-solid fa-bus" style="font-size:2rem; color:var(--accent); margin-bottom:15px; display:block;"></i><h3>Well-kept fleet</h3>Standard, Luxury and Executive buses, each registered and managed by us.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how">
+        <div class="wrap">
+            <h2>Book in Four Steps</h2>
+            <p class="lead">From search to ticket, it takes only a few minutes.</p>
+            <div class="steps">
+                <div class="step"><h3>Search</h3><p>Pick where you are leaving from, where you are going and your travel date.</p></div>
+                <div class="step"><h3>Choose a trip</h3><p>Compare departure times and fares, then select the trip that suits you.</p></div>
+                <div class="step"><h3>Pick your seat</h3><p>Tap the seats you want on the seat map and enter the passenger details.</p></div>
+                <div class="step"><h3>Confirm and travel</h3><p>Confirm your booking and receive your unique booking reference.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="soft" id="routes">
+        <div class="wrap">
+            <h2>Routes We Serve</h2>
+            <p class="lead">Our buses connect Nairobi with major towns, and our admins keep adding new trips.</p>
+            <div class="routes">
+                <span class="pill">Nairobi – Mombasa</span>
+                <span class="pill">Nairobi – Kisumu</span>
+                <span class="pill">Nairobi – Nakuru</span>
+                <span class="pill">Nairobi – Eldoret</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="app-promo" id="app">
+        <div class="wrap app-grid">
+            <div class="app-copy">
+                <h2>Get the Enna Couch App</h2>
+                <p class="lead">Search trips, pick your seat and keep your booking reference in your pocket. Book smart, travel easy.</p>
+                <div class="store-btns">
+                    <a class="store-btn" href="#" aria-label="Get it on Google Play"><i class="fa-brands fa-google-play"></i><span><small>GET IT ON</small>Google Play</span></a>
+                    <a class="store-btn" href="#" aria-label="Download on the App Store"><i class="fa-brands fa-apple"></i><span><small>Download on the</small>App Store</span></a>
+                </div>
+                <img class="app-logo" src="img/logo.png" alt="Enna Couch logo">
+            </div>
+            <div class="phone" aria-hidden="true">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <img src="img/logo.png" alt="">
+                    <b>Enna <span>Couch</span></b>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-band">
+        <div class="wrap">
+            <h2>Ready for your next journey?</h2>
+            <p>Find a trip and reserve your seat today.</p>
+            <a class="btn" href="booking.html">Book a Trip</a>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div><h3 class="logo"><img src="img/logo.png" alt="Enna Couch logo"><span>Enna Couch</span></h3><p style="margin-top:10px;">Bus Booking &amp; Fleet Management</p><p style="margin-top:10px;color:#bbb;">Safe, comfortable and affordable travel across Kenya.</p></div>
+                <div><h3>Contact</h3><p>📞 +254 700 000 000<br>✉️ info@ennacouch.co.ke<br>📍 Nairobi, Kenya</p></div>
+                <div><h3>Quick links</h3><p><a href="index.html">Home</a><br><a href="about.html">About Us</a><br><a href="services.html">Services</a><br><a href="contact.html">Contact Us</a></p></div>
+                <div class="foot-staff"><h3><i class="fa-solid fa-lock"></i> Staff only</h3><p>The Admin Portal is for authorised Enna Couch administrators. Passengers do not need it to book a trip.</p><a class="btn sm alt" href="admin.html">Admin Portal</a></div>
+            </div>
+            <p class="foot-copy">© Enna Couch. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/imageDB.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        initCustomer();
+        function searchAndGo() {
+            localStorage.setItem('search_from', document.getElementById('from').value);
+            localStorage.setItem('search_to', document.getElementById('to').value);
+            localStorage.setItem('search_date', document.getElementById('date').value);
+            window.location.href = 'fleet.html';
+        }
+    </script>
+</body>
+</html>

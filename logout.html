@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logging Out...</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: var(--primary); color: var(--white); text-align: center; }
+        .logout-box { background: var(--white); padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); color: var(--primary); }
+        .logout-box img { width: 96px; height: 96px; border-radius: 50%; margin-bottom: 15px; }
+        h2 { color: var(--accent); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="logout-box">
+        <img src="img/logo.png" alt="Enna Couch logo">
+        <h2>Logged Out Successfully</h2>
+        <p>You have been safely logged out of the Admin Dashboard.</p>
+        <br>
+        <a href="index.html" class="btn">Return to Home</a>
+    </div>
+
+    <script>
+        // End the admin session (the company account stays registered)
+        sessionStorage.removeItem('enna_session');
+        
+        // Show alert after a tiny delay so the page renders first
+        setTimeout(() => {
+            alert("✅ You have successfully logged out.");
+        }, 100);
+    </script>
+</body>
+</html>

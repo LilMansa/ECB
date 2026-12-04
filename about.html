@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enna Couch | About Us</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+
+    <header>
+        <div class="wrap">
+            <a class="logo" href="index.html" aria-label="Enna Couch home"><img src="img/logo.png" alt="Enna Couch logo"></a>
+            <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+            <nav id="nav">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="on">About Us</a>
+                <div class="dd">
+                    <a href="services.html">Services</a>
+                    <div class="dd-menu">
+                        <a href="fleet.html">Our Buses</a>
+                        <a href="booking.html">Book a Trip</a>
+                    </div>
+                </div>
+                <div class="dd">
+                    <a href="contact.html">Contact Us</a>
+                    <div class="dd-menu">
+                        <a class="admin-link" href="admin.html"><i class="fa-solid fa-lock"></i> Admin Portal<small>Company administrators only</small></a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-hero">
+        <div class="wrap">
+            <h1>About Us</h1>
+            <p>A Kenyan bus company that makes travel simple, safe and predictable.</p>
+        </div>
+    </div>
+
+    <section id="about" class="white">
+        <div class="wrap about-flex" style="display: flex; gap: 50px; align-items: center;">
+            <img src="img/bus 2.jpeg" alt="Enna Couch bus" style="width: 50%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <div style="width: 100%;">
+                <h2>Who is <span class="cn">Enna Couch</span>?</h2>
+                <p style="color:#444; margin-top: 15px; font-size: 1.1rem;">Enna Couch is a Kenyan bus company making travel simple. Our online system shows real-time seat availability, prevents double bookings and gives every passenger a unique booking reference, so you travel with confidence.</p>
+                <br>
+                <p style="color:#444; font-size: 1.1rem;">We operate a modern fleet across major routes including Nairobi, Mombasa, Kisumu, Nakuru, and Eldoret. Book with us today and experience the difference.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap">
+            <h2>Our Story</h2>
+            <p class="lead">Long queues at booking offices, unclear seat numbers and tickets that were sold twice. These problems were common on Kenyan roads, and we decided to fix them with one simple system for passengers and for bus operators.</p>
+            <p class="lead" style="margin-top:15px;">Today passengers search for trips, choose seats and book from their phones, while the company manages its buses, trips and bookings from a single admin dashboard.</p>
+        </div>
+    </section>
+
+    <section class="soft">
+        <div class="wrap">
+            <h2>What We Stand For</h2>
+            <div class="grid">
+                <div class="svc"><h3>Safety first</h3>Every bus is registered, tracked in our system and kept in working condition. Buses under maintenance are not scheduled.</div>
+                <div class="svc"><h3>Comfort</h3>Choose from Standard, Luxury and Executive buses with amenities such as AC and WiFi.</div>
+                <div class="svc"><h3>Honesty</h3>The fare you see is the fare on your booking, and the seats you see are the seats that are really free.</div>
+                <div class="svc"><h3>Convenience</h3>Book any time of day, from anywhere in Kenya, without queuing at an office.</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="wrap">
+            <h2>Our Mission</h2>
+            <p class="lead">To connect Kenyans to every corner of the country with reliable, comfortable and affordable bus travel that is easy to book.</p>
+            <div class="facts">
+                <div class="fact"><b>Online</b>Booking, 24 hours a day</div>
+                <div class="fact"><b>Real-time</b>Seat availability</div>
+                <div class="fact"><b>Instant</b>Booking confirmation</div>
+                <div class="fact"><b>3 bus types</b>Standard, Luxury, Executive</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="white">
+        <div class="wrap">
+            <h2>Meet the Fleet</h2>
+            <p class="lead">See every bus we run, with its type, seat layout and amenities.</p>
+            <a class="btn" href="fleet.html" style="margin-top:20px;">View Our Buses</a>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div><h3 class="logo"><img src="img/logo.png" alt="Enna Couch logo"><span>Enna Couch</span></h3><p style="margin-top:10px;">Bus Booking &amp; Fleet Management</p><p style="margin-top:10px;color:#bbb;">Safe, comfortable and affordable travel across Kenya.</p></div>
+                <div><h3>Contact</h3><p>📞 +254 700 000 000<br>✉️ info@ennacouch.co.ke<br>📍 Nairobi, Kenya</p></div>
+                <div><h3>Quick links</h3><p><a href="index.html">Home</a><br><a href="about.html">About Us</a><br><a href="services.html">Services</a><br><a href="contact.html">Contact Us</a></p></div>
+                <div class="foot-staff"><h3><i class="fa-solid fa-lock"></i> Staff only</h3><p>The Admin Portal is for authorised Enna Couch administrators. Passengers do not need it to book a trip.</p><a class="btn sm alt" href="admin.html">Admin Portal</a></div>
+            </div>
+            <p class="foot-copy">© Enna Couch. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/imageDB.js"></script>
+    <script src="js/app.js"></script>
+    <script>initCustomer();</script>
+</body>
+</html>

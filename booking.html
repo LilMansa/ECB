@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enna Couch | Book Your Trip</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <style>
+        /* Responsive Booking Layout */
+        .booking-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 30px; }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .booking-layout { grid-template-columns: 1fr; }
+            .receipt { position: static; margin-top: 20px; }
+        }
+
+        .seat-map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 300px; margin: 0 auto; }
+        
+        /* Make seats smaller on mobile */
+        @media (max-width: 480px) {
+            .seat-map { gap: 5px; max-width: 250px; }
+            .seat { width: 35px; height: 35px; font-size: 0.9rem; }
+        }
+
+        .seat { width: 40px; height: 40px; background: #e0e0e0; border-radius: 8px; display: flex; justify-content: center; align-items: center; cursor: pointer; font-weight: bold; transition: 0.2s; user-select: none; }
+        .seat:hover { background: #ccc; }
+        .seat.selected { background: var(--accent); color: var(--white); transform: scale(1.1); box-shadow: 0 4px 10px rgba(247,111,35,0.4); }
+        .seat.booked { background: var(--danger); color: white; cursor: not-allowed; opacity: 0.6; }
+        .seat.aisle { visibility: hidden; }
+        
+        .receipt { background: var(--white); padding: 25px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.07); height: fit-content; position: sticky; top: 100px; border: 1px solid var(--tint-line); }
+        .receipt-item { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dashed #ddd; padding-bottom: 10px; }
+        .receipt-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; color: var(--primary); margin-top: 15px; }
+        
+        .legend { display: flex; gap: 15px; justify-content: center; margin-bottom: 20px; font-size: 0.9rem; flex-wrap: wrap; }
+        .legend-box { width: 20px; height: 20px; border-radius: 4px; display: inline-block; vertical-align: middle; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="wrap">
+            <a class="logo" href="index.html" aria-label="Enna Couch home"><img src="img/logo.png" alt="Enna Couch logo"></a>
+            <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+            <nav id="nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <div class="dd">
+                    <a href="services.html" class="on">Services</a>
+                    <div class="dd-menu">
+                        <a href="fleet.html">Our Buses</a>
+                        <a href="booking.html">Book a Trip</a>
+                    </div>
+                </div>
+                <div class="dd">
+                    <a href="contact.html">Contact Us</a>
+                    <div class="dd-menu">
+                        <a class="admin-link" href="admin.html"><i class="fa-solid fa-lock"></i> Admin Portal<small>Company administrators only</small></a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section style="padding: 40px 0;">
+        <div class="wrap">
+            <h2 style="margin-top: 20px;">Book Your Trip</h2>
+            
+            <div id="trip-list-container"></div>
+
+            <div id="booking-content">
+                <p id="trip-summary-title" style="color: #666; font-size: 1.1rem; margin-bottom: 20px;"></p>
+
+                <div class="booking-layout">
+                    <div>
+                        <div class="panel" id="seat-map-section">
+                            <h3>Select Your Seat(s)</h3>
+                            <div class="legend">
+                                <span><span class="legend-box" style="background:#e0e0e0;"></span> Available</span>
+                                <span><span class="legend-box" style="background:var(--accent);"></span> Selected</span>
+                                <span><span class="legend-box" style="background:var(--danger);"></span> Booked</span>
+                            </div>
+                            <div id="seat-map-container" class="seat-map"></div>
+                        </div>
+
+                        <div class="panel" id="passenger-section">
+                            <h3>Passenger Details</h3>
+                            <form id="passenger-form">
+                                <div class="form2">
+                                    <div><label>Full Name *</label><input type="text" id="pName" placeholder="John Doe" required></div>
+                                    <div><label>Phone Number *</label><input type="tel" id="pPhone" placeholder="0712345678" required></div>
+                                    <div><label>Email Address</label><input type="email" id="pEmail" placeholder="john@example.com"></div>
+                                    <div><label>ID / Passport Number</label><input type="text" id="pID" placeholder="12345678"></div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="receipt" id="receipt-section">
+                        <h3 style="color: var(--primary); margin-bottom: 15px;">Booking Summary</h3>
+                        <div class="receipt-item"><span>Route</span><span id="r-route" style="font-weight: bold; text-align: right;"></span></div>
+                        <div class="receipt-item"><span>Date & Time</span><span id="r-time" style="text-align: right;"></span></div>
+                        <div class="receipt-item"><span>Selected Seats</span><span id="r-seats" style="font-weight: bold; color: var(--accent);">None</span></div>
+                        <div class="receipt-item"><span>Fare per Seat</span><span id="r-price">KES 0</span></div>
+                        <div class="receipt-total"><span>Total Fare</span><span id="r-total">KES 0</span></div>
+                        <br>
+                        <button class="btn" style="width: 100%; font-size: 1.1rem; padding: 15px;" onclick="submitBooking()">Confirm Booking</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/imageDB.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initBookingPage();
+        });
+    </script>
+</body>
+</html>

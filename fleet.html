@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enna Couch | Search Results</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+
+    <header>
+        <div class="wrap">
+            <a class="logo" href="index.html" aria-label="Enna Couch home"><img src="img/logo.png" alt="Enna Couch logo"></a>
+            <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+            <nav id="nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <div class="dd">
+                    <a href="services.html" class="on">Services</a>
+                    <div class="dd-menu">
+                        <a href="fleet.html">Our Buses</a>
+                        <a href="booking.html">Book a Trip</a>
+                    </div>
+                </div>
+                <div class="dd">
+                    <a href="contact.html">Contact Us</a>
+                    <div class="dd-menu">
+                        <a class="admin-link" href="admin.html"><i class="fa-solid fa-lock"></i> Admin Portal<small>Company administrators only</small></a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="results-section" style="background: var(--white); padding: 40px 0;">
+        <div class="wrap">
+            <h2>Search Results</h2>
+            <p>Select a trip to choose your seats.</p>
+            <div id="results" style="margin-top: 20px;"></div>
+        </div>
+    </section>
+
+    <section class="dark" id="fleet">
+        <div class="wrap">
+            <h2>Our Buses</h2>
+            <p>Every bus in our fleet, registered and managed by Enna Couch.</p>
+            <div class="grid fleet-large" id="fleetGrid"></div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div><h3 class="logo"><img src="img/logo.png" alt="Enna Couch logo"><span>Enna Couch</span></h3><p style="margin-top:10px;">Bus Booking &amp; Fleet Management</p><p style="margin-top:10px;color:#bbb;">Safe, comfortable and affordable travel across Kenya.</p></div>
+                <div><h3>Contact</h3><p>📞 +254 700 000 000<br>✉️ info@ennacouch.co.ke<br>📍 Nairobi, Kenya</p></div>
+                <div><h3>Quick links</h3><p><a href="index.html">Home</a><br><a href="about.html">About Us</a><br><a href="services.html">Services</a><br><a href="contact.html">Contact Us</a></p></div>
+                <div class="foot-staff"><h3><i class="fa-solid fa-lock"></i> Staff only</h3><p>The Admin Portal is for authorised Enna Couch administrators. Passengers do not need it to book a trip.</p><a class="btn sm alt" href="admin.html">Admin Portal</a></div>
+            </div>
+            <p class="foot-copy">© Enna Couch. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/imageDB.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initCustomer(); // This loads both the Fleet grid and the Search logic
+        });
+    </script>
+</body>
+</html>
